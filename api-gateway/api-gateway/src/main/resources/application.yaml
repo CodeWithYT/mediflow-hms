@@ -1,0 +1,61 @@
+server:
+ port: 8080
+spring:
+ application:
+  name: api-gateway
+ cloud:
+  gateway:
+   routes:
+    - id: config-service
+      uri: lb://CONFIG-SERVER
+      predicates:
+       - Path=/config/**
+      filters:
+       - RewritePath=/config/(?<segment>.*), /$\{segment}
+    - id: auth-service
+      uri: lb://AUTH-SERVICE
+      predicates:
+       - Path=/auth/**
+      filters:
+       - RewritePath=/auth/(?<segment>.*), /api/v1/auth/${segment}
+    - id: patient-service
+      uri: lb://PATIENT-SERVICE
+      predicates:
+       - Path=/patients/**
+      filters:
+       - RewritePath=/patients/(?<segment>.*), /api/v1/patients/${segment}
+    - id: doctor-service
+      uri: lb://DOCTOR-SERVICE
+      predicates:
+       - Path=/doctors/**
+      filters:
+        - RewritePath=/doctors/(?<segment>.*), /api/v1/doctors/${segment}
+   discovery:
+    locator:
+     enabled: false
+eureka:
+ client:
+  service-url:
+   defaultZone: http://localhost:8761/eureka/
+ register-with-eureka: true
+ fetch-registry: true
+
+jwt:
+ secret: nUraT18iNam10IaS2Y0eL0l1EtI@YtMs
+ refresh:
+  expiration: 3600000
+ token:
+  expiration: 60000
+ issuer: "MediFlow"
+
+management:
+ endpoints:
+  web:
+   exposure:
+    include: "*"
+ endpoint:
+  gateway:
+   enabled: true
+logging:
+ level:
+  org.springframework.cloud.gateway: TRACE
