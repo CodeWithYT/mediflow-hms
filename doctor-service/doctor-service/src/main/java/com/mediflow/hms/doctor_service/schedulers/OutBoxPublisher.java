@@ -23,6 +23,7 @@ public class OutBoxPublisher {
        events.forEach(event -> {
            try {
                System.out.println("outbox scheduler running...................");
+               System.out.println("payload: "+ event.getPayload());
                kafkaProducer.send("doctor-created-events", event.getPayload());
                event.setPublished(true);
                outboxRepository.save(event);

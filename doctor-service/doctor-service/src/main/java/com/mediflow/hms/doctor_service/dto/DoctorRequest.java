@@ -1,5 +1,6 @@
 package com.mediflow.hms.doctor_service.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.mediflow.hms.doctor_service.enums.Specialization;
 import com.mediflow.hms.doctor_service.utils.validators.ValidSpecialization;
 import jakarta.validation.constraints.*;
@@ -8,7 +9,6 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.Set;
-import java.util.UUID;
 
 @Getter
 @Setter
@@ -29,6 +29,7 @@ public class DoctorRequest {
     @ValidSpecialization
     private Set<Specialization> doctorSpecializations;
 
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @PastOrPresent(message = "Date of Birth must be in the past or present")
     @NotNull(message = "Date of Birth required")
     private LocalDate doctorDateOfBirth;
