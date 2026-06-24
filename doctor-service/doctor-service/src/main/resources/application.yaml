@@ -10,16 +10,7 @@ spring:
       - optional:configserver:http://localhost:8888
   application:
     name: doctor-service
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      group-id: doctor-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
 management:
   endpoints:
     web:
