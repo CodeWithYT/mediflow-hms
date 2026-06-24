@@ -1,5 +1,7 @@
 package com.mediflow.hms.doctor_service.schedulers;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mediflow.hms.doctor_service.dto.event_dto.DoctorInvitationCreatedEvent;
 import com.mediflow.hms.doctor_service.entity.OutboxEvent;
 import com.mediflow.hms.doctor_service.messaging.KafkaProducer;
 import com.mediflow.hms.doctor_service.repository.OutboxRepository;
@@ -16,6 +18,7 @@ import java.util.List;
 public class OutBoxPublisher {
     private final OutboxRepository outboxRepository;
     private final KafkaProducer kafkaProducer;
+    private final ObjectMapper objectMapper;
 
     @Scheduled(fixedDelay = 5000)
     public void publish(){
@@ -24,7 +27,8 @@ public class OutBoxPublisher {
            try {
                System.out.println("outbox scheduler running...................");
                System.out.println("payload: "+ event.getPayload());
-               kafkaProducer.send("doctor-created-events", event.getPayload());
+               DoctorInvitationCreatedEvent invitationCreatedEvent = objectMapper.readValue(event.getPayload(), DoctorInvitationCreatedEvent.class);
+               kafkaProducer.send("doctor-created-events", invitationCreatedEvent);
                event.setPublished(true);
                outboxRepository.save(event);
            }catch (Exception e){

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 public class KafkaProducer {
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
-    public void send(String topic, String message){
-        kafkaTemplate.send(topic, message);
+    public void send(String topic, Object event){
+        kafkaTemplate.send(topic, event);
     }
 }
