@@ -1,4 +1,4 @@
-package com.mediflow.hms.notification_service.dto.consumer;
+package com.mediflow.hms.event.contract;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

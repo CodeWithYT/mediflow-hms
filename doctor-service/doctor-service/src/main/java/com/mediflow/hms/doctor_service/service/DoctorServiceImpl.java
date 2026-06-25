@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mediflow.hms.doctor_service.dto.DoctorRequest;
 import com.mediflow.hms.doctor_service.dto.DoctorResponse;
 import com.mediflow.hms.doctor_service.dto.UpdateDoctorRequest;
-import com.mediflow.hms.doctor_service.dto.event_dto.DoctorInvitationCreatedEvent;
+import com.mediflow.hms.event.contract.DoctorInvitationCreatedEvent;
 import com.mediflow.hms.doctor_service.entity.Doctor;
 import com.mediflow.hms.doctor_service.entity.DoctorInvitation;
 import com.mediflow.hms.doctor_service.entity.OutboxEvent;

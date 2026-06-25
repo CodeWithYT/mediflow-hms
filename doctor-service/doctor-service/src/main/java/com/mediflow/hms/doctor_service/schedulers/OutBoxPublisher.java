@@ -1,7 +1,7 @@
 package com.mediflow.hms.doctor_service.schedulers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mediflow.hms.doctor_service.dto.event_dto.DoctorInvitationCreatedEvent;
+import com.mediflow.hms.event.contract.DoctorInvitationCreatedEvent;
 import com.mediflow.hms.doctor_service.entity.OutboxEvent;
 import com.mediflow.hms.doctor_service.messaging.KafkaProducer;
 import com.mediflow.hms.doctor_service.repository.OutboxRepository;
