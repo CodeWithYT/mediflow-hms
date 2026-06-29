@@ -1,6 +1,6 @@
 package com.mediflow.hms.notification_service.consumer;
 
-import com.mediflow.hms.notification_service.dto.consumer.DoctorInvitationCreatedEvent;
+import com.mediflow.hms.event.contract.DoctorInvitationCreatedEvent;
 import com.mediflow.hms.notification_service.service.EmailService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

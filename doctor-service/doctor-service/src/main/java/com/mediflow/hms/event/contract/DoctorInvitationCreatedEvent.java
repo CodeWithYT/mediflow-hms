@@ -1,4 +1,4 @@
-package com.mediflow.hms.doctor_service.dto.event_dto;
+package com.mediflow.hms.event.contract;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
